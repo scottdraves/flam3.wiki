@@ -48,3 +48,58 @@ The attributes of the flame element are:
 | **estimator_radius** | integer default=9 | MaxKernelRadius, 0=disabled |
 | **estimator_minimum** | integer default=0 | MinKernelRadius |
 | **estimator_curve** | float default=0.4 | Alpha |
+
+Xform, symmetry, and color elements may appear inside the flame element. An xform element specifies a function in the function system, and a symmetry element specifies a collection of functions as described above. Color elements provide finer control over the colors than the palette attribute.
+
+| __Name__ | __Type__ | __Description__ |
+|----------|----------|------------------|
+| **weight** | non-negative float | The relative probability that this function will be chosen by the chaos game. |
+| **color** | float | The color index associated with this function, normally in [0,1]. |
+| **symmetry** | float | <= 0 means this xform animates, also controls color influence. |
+| **coefs** | 6 floats | The coefficients for the affine part of the function, in row order (a d b e c f). |
+| **post** | 6 floats | The coefficients for the affine part of the post function, in row order (a d b e c f). |
+| **var** | up to 14 floats | Deprecated: The variational coefficients //vi j// for this function //i//. Any coefficients not given are assumed to be zero. |
+| **var1** | integer | Deprecated: Shorthand for a var attribute with all coefficients zero except the one specified is one. So var1="2" is equivalent to var="0 0 1 0 0 ..." and var1="0" to var="1 0 0 ...". |
+
+In addition, each of the variations names may appear as an element of an xform. Its value is a float that is the variational coefficient. For example:
+
+```
+<xform weight="0.103" color="0" symmetry="0" julia="0.6" coefs="0.531292 -0.369204 0.189104 0.990545 -1.55337 -0.507086"/>
+```
+and
+```
+<xform weight="0.132" color="0.1" symmetry="0" linear="0.13" spherical="0.03" heart="0.07" disc="1" julia="1" coefs="-0.02833 0.14165 -1.21818 -0.509937 0.790042 -1.38261"/>
+```
+
+The symmetry element has one attribute kind with a non-zero integer value that is the degree of rotational symmetry. A negative value means a dihedral symmetry. Kind one means no symmetry.
+
+The color element has two attributes: index and rgb. The index value is an integer in [0,255] and the rgb value is three integers in [0,255]. It sets a single entry of the color map, so you need 256 of them. You cannot specify both a palette attribute and color elements.
+
+For example:
+
+```
+<flame ...>
+  <color index="0" rgb="20 12 123"/>
+  <color index="1" rgb="21 13 130"/>
+  ...
+  <color index="255" rgb="200 42 0"/> 
+<flame/>
+```
+
+Flames can also have edit histories that record their family lineage and any other changes to the genome, like this:
+
+```
+<edit date="Fri Jul 18 19:21:37 EDT 2008" id="888" action="clone brood">
+  <edit date="Tue Jul 15 04:12:39 EDT 2008" id="766" action="cross alternate 1: 0 0 1 1 cmap_cross 0: 34 137 156 174 improved colors" filename="upload" index="0">
+    <edit date="Tue Jul 1 11:07:02 EDT 2008" nick="m2" url="www.myspace.com/mthatsalowercasem2" id="304" action="clone upload" filename="spex" index="0">
+      <edit filename="upload" index="0"/>
+    </edit>
+    <edit date="Wed Jun 25 00:21:20 EDT 2008" id="104" action="clone brood" filename="spex" index="0">
+      <edit date="Tue Jun 24 02:42:36 EDT 2008" id="82" action="cross alternate 1: 1 0 0 1 cmap_cross 0: 7 74 179 221" filename="upload" index="0">
+      <edit date="Sun Mar 26 15:48:04 PST 2006" action="genebank 198 20903" filename="genebank.flam3" index="579"/>
+      <edit date="Sun Mar 26 15:46:19 PST 2006" action="genebank 191 16594" filename="genebank.flam3" index="181"/> 
+    </edit>
+  </edit>
+</edit>
+</edit>
+```
