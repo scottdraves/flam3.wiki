@@ -4,11 +4,11 @@ The last major release of flam3 was in 2006, and since there has been a lot of d
 
 ----
 
-== Speed ==
+##Speed
 
 All the code as been optimized, giving you results about 30% faster.
 
-== Highlight Power ==
+##Highlight Power ==
 
 A long-standing bug in the way that the output color is calculated has been fixed, and a new render tweak setting is now available to adjust the behavior of flam3.  Here's a picture of the problem:
 
@@ -28,7 +28,7 @@ The highlight_power setting can be edited manually, or experimented with using t
 
 ----
 
-== Early Clip Mode ==
+##Early Clip Mode
 
 In the flam3 2.7 code, when applying the spatial filter to the supersampled image, the values in the supersampled image are in log-scaled units, and can be very small or very large.  Applying a filter kernel to log density data before converting it to RGB can have some potential problems, as the following image shows:
 
@@ -48,7 +48,7 @@ Enabling early clip mode is done on the command-line, by setting the env var 'ea
 
 ----
 
-== Symmetry, Animate & Color Speed ==
+##Symmetry, Animate & Color Speed
 
 Up until flam3 3.0, the symmetry value of an xform was used to control the amount of color the most recent iteration contributed to the aggregate color.  Positive values of symmetry would also prevent rotation of an xform during sheep animations.  This limitation made many sheep very hard to color - so in 3.0, we have split symmetry into two new attributes, animate and color_speed.  Setting animate > 0 indicates that an xform should rotate during sheep animations; animate = 0 prevents it from rotating.  Color_speed is a much more intuitive value to use for specifying how much that xform's color coordinate blends into the aggregate...color_speed = 0 means that the new color will be the old color exactly, no effect.  color_speed = 1 means that the new color is the color of the xform, with no blending with the old color.  color_speed = 0.5 means average them together.  
 
@@ -56,24 +56,24 @@ Note that flames using symmetry can be read by flam3 3.0, and will be converted 
 
 ----
 
-== Motion Elements ==
+##Motion Elements
 
 There is a new concept in 3.0, that of motion elements.  Motion elements are sub-elements of xforms that can periodically vary most of the parameters associated with an xform during sheep animation.  For example, one could specify that the weight of the spherical variation should vary from 2 to 4, sinusoidally, 3 times during a sheep loop.  This is a very powerful feature that has yet to be explored, and will be covered in detail on a different page.
 
 ----
 
-== Variations ==
+##Variations
 
 There are now 98 variations supported by flam3!  See the complete list in the README file.  Most of the official plugin pack for Apophysis is now supported, as well as others that were requested (or easy.)
 
 ----
 
-== Stagger Mode ==
+##Stagger Mode
 
 Ever want to do a sheep-like edge, but have the xforms interpolate one at a time instead of all at once?  Setting the env var 'stagger' allows this behavior.  For example, stagger=0 means that xforms will interpolate all at once (the default.)  stagger = 0.5 means that the interpolation of each xform is staggered so that when the first xform is half done, the second one starts, and so on.  stagger = 1.0 means that each xform interpolates consecutively with no overlap.
 
 ----
 
-== Apophysis Chaos supported ==
+##Apophysis Chaos supported
 
 Apophysis-like chaos and plotmode have been implemented, with some very slight differences.  Plotmode has been promoted to 'opacity' so that it can be interpolated, and chaos can also be interpolated.
