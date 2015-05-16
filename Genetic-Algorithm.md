@@ -4,9 +4,9 @@ While many folks are content to create new flames from scratch, it is not only p
 
 When using flam3-genome, there are new env vars that allow the history of how a particular genome was created to be tracked. These env vars are as follows:
 
-'nick' : Your nickname or handle that you use for posting sheep, etc.
-'url' : The address for your website, gallery, blog, etc.
-'comment' : A comment string describing your methodology.
+* 'nick' : Your nickname or handle that you use for posting sheep, etc.
+* 'url' : The address for your website, gallery, blog, etc.
+* 'comment' : A comment string describing your methodology.
 
 These env vars are optional, but will personalize an ```<edit>``` element within the genome with your information should you provide it. The structure will look something like this in the genome:
 
