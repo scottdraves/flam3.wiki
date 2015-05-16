@@ -18,7 +18,8 @@ For example, the xforms for sheep 243.00575 look like this:
 <finalxform color="1" symmetry="1" julia="1" coefs="0.018183 2.761 -2.761 0.018183 0 0"/>
 ```
 Using flam3-genome and sequence, with nframes=100, we get this animation:
-<wiki:video url="http://www.youtube.com/watch?v=tyBstRUjRdk">
+
+<iframe width="420" height="315" src="https://www.youtube.com/embed/tyBstRUjRdk" frameborder="0" allowfullscreen></iframe>
 
 Let's add a motion element to the final xform, like this:
 ```
