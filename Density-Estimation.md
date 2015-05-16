@@ -2,7 +2,7 @@ The flame algorithm is like a Monte Carlo simulation, with the flame quality dir
 
 To solve this problem, we have implemented a form of adaptive density estimation to increase image quality while keeping render times to a minimum.
 
-Much of the approach used in the FLAM3 algorithm is based on a simplification of the methods presented in //Adaptive Filtering for Progressive Monte Carlo Image Rendering//, a paper presented at WSCG 2000 by Frank Suykens and Yves D. Willems. Their discussion of variable width kernels in section 3.5.1 of the paper is far better than any summary I can produce here. However, the approach used by the flame implementation is not as complex as the specific methods identified in the paper, and can be discussed in detail.
+Much of the approach used in the FLAM3 algorithm is based on a simplification of the methods presented in *Adaptive Filtering for Progressive Monte Carlo Image Rendering*, a paper presented at WSCG 2000 by Frank Suykens and Yves D. Willems. Their discussion of variable width kernels in section 3.5.1 of the paper is far better than any summary I can produce here. However, the approach used by the flame implementation is not as complex as the specific methods identified in the paper, and can be discussed in detail.
 
 We can consider the intermediate product of the FLAM3 algorithm a two dimensional histogram, where each pixel is a bin. The count in each bin is incremented each time an iterated point falls within the bin's spatial boundaries. Areas of low density (small counts per bin) result in 'speckle noise', which can be seen in Figure 1. (For clarity in presentation, the flame is rendered on a white background, although most flames are rendered on a black background.)
 
