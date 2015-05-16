@@ -14,10 +14,10 @@ The attributes of the flame element are:
 | **name** | string | name of flame |
 | **url** | string | Website of designer |
 | **nick** | string | Name or nickname of designer |
-| **interpolation** | string | how flames change over time. "smooth" enables catmull-rom interpolation, "linear" for piecewise straight lines, see [[Interpolation|here]] . |
+| **interpolation** | string | how flames change over time. "smooth" enables catmull-rom interpolation, "linear" for piecewise straight lines, see [[Interpolation]] . |
 | **palette_interpolation** | string | "hsv" (default) or "sweep" methods of interpolating between colormaps |
 | palette_mode | string | "step" (default) or "linear". how to interpolate between entries in the palette. |
-| **interpolation_type** | string | method for [[Interpolation|interpolating]] xform positions: options are "log","linear","old" |
+| **interpolation_type** | string | method for [[Interpolation]] xform positions: options are "log","linear","old" |
 ||| //**Camera Attributes**// |
 | **size** | int int | The width and height in pixels of the output image. |
 | **center** | float float | The coordinates of the center of the output image |
