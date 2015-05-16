@@ -16,7 +16,7 @@ The attributes of the flame element are:
 | **nick** | string | Name or nickname of designer |
 | **interpolation** | string | how flames change over time. "smooth" enables catmull-rom interpolation, "linear" for piecewise straight lines, see [[Interpolation]] . |
 | **palette_interpolation** | string | "hsv_circular" (default), "hsv", "rgb", or "sweep" methods of interpolating between colormaps, see [[Palette Interpolation]] |
-| **hsv_to_rgb_palette_interpolation** | float | 0.0 (default) means regular palette interpolation in hsv_circular space, blending to 1.0 meaning interpolation in rgb space.
+| **hsv_rgb_palette_blend** | float | 0.0 (default) means regular palette interpolation in hsv_circular space, blending to 1.0 meaning interpolation in rgb space.
 | palette_mode | string | "step" (default) or "linear". how to interpolate between entries in the palette. |
 | **interpolation_type** | string | method for [[Interpolation]] xform positions: options are "log","linear","old" |
 ||| //**Camera Attributes**// |
