@@ -17,7 +17,7 @@ For example, the xforms for sheep 243.00575 look like this:
 <xform weight="0.425" color="0" symmetry="1" linear="1" coefs="0.444075 -0.541107 0.541107 0.444075 0 0"/>
 <finalxform color="1" symmetry="1" julia="1" coefs="0.018183 2.761 -2.761 0.018183 0 0"/>
 ```
-Using flam3-genome and sequence, with nframes=100, we get this animation:
+Using flam3-genome and sequence, with nframes=100, we get this [animation](https://www.youtube.com/watch?v=tyBstRUjRdk):
 
 <iframe width="420" height="315" src="https://www.youtube.com/embed/tyBstRUjRdk" frameborder="0" allowfullscreen></iframe>
 
@@ -27,6 +27,4 @@ Let's add a motion element to the final xform, like this:
     <motion motion_frequency="2" motion_function="sin" sinusoidal="0.3"/>
 </finalxform>
 ```
-...and re-render the same 100 frames. The result is radically different:
-
-<wiki:video url="http://www.youtube.com/watch?v=ZQcmXc9G97I">
+...and re-render the same 100 frames. The result is [radically different](http://www.youtube.com/watch?v=ZQcmXc9G97I).
