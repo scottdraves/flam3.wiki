@@ -1,7 +1,5 @@
 #Using flam3-genome to create multiple steps of an animation
 
-See Also: http://biomorphica.com/apophysis/animTutorial/
-
 Consider a file with multiple flames, call them A, B, and C. Animating this file will generate interpolated flame genomes that loop and transition from each flame to the next - for example, it would first loop the A flame, then transition from A to B, then loop the B flame, transition from B to C, and then finally loop the C flame. If the file that contains the flames A, B, and C is called ABC.flame, then the following command will generate the frames for the animation:
 ```
 env sequence=ABC.flame nframes=30 flam3-genome > ABC_anim.flame
