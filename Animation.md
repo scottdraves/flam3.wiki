@@ -10,6 +10,8 @@ env sequence=ABC.flame nframes=30 flam3-genome > ABC_anim.flame
 
 The `nframes=30` in this command means that each loop will consist of 30 frames, and each transition between loops will be 30 frames as well. Since the there will be 360 degrees of rotation in the 30 frames, the animation may not seem continuous (large angular jumps) - this can be solved by using a larger value for nframes. Note that if you only want to generate the transitions between the flames and not the loops, add `loops=0` to the command.
 
+*See also: [biomorphica.com/apophysis/animTutorial (archive.org mirror)](https://web.archive.org/web/20151127211838/http://biomorphica.com/apophysis/animTutorial/)*
+
 ## Rendering multiple flames into multiple still images
 
 To render all of these flames to individual images with motion blur use `flam3-animate`. To generate the animation as a series of static images, you could use:
