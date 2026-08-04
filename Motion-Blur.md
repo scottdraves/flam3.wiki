@@ -13,3 +13,5 @@ env frame=0 flam3-animate < anim.flam3
 ```
 
 Reduce the number of frames to get more blur (Or increase it to get less).
+
+See the section "Advanced Motion Blur" for more controls on the filter shape.
