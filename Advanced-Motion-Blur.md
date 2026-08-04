@@ -4,7 +4,7 @@ For some time, flame animations have been rendered by slowly changing xforms and
 
 <img src="http://lh4.ggpht.com/_sf5_-QiEqNk/TOgyaB1P5PI/AAAAAAAAJm4/-KVwpdTDfWY/mb-00010-std.jpg">
 
-One alternative to the uniform distribution of points is to set the *temporal_filter_type* attribute to "gaussian". The iterations will appear clustered near the middle of the motion rather than uniformly spanning all of the temporal samples.
+One alternative to the uniform distribution of points is to set the *temporal_filter_type* attribute to "gaussian". The iterations are weighted to make the middle of the motion more opaque, rather than uniformly spanning all of the temporal samples.
 
 `temporal_filter_type="gaussian"`:
 
